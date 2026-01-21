@@ -5,20 +5,40 @@ struct SceneChipView: View {
     let isSelected: Bool
     
     var body: some View {
-        HStack(spacing: 6) {
-            Text(scene.emoji)
+        VStack(spacing: 8) {
+            // Emoji circle
+            ZStack {
+                Circle()
+                    .fill(
+                        isSelected
+                            ? scene.color.opacity(0.3)
+                            : Color.white.opacity(0.08)
+                    )
+                    .frame(width: 56, height: 56)
+                
+                if isSelected {
+                    Circle()
+                        .stroke(scene.color, lineWidth: 2)
+                        .frame(width: 56, height: 56)
+                }
+                
+                Text(scene.emoji)
+                    .font(.system(size: 26))
+            }
+            
+            // Name
             Text(scene.name)
-                .font(.subheadline)
+                .font(.system(size: 12, weight: .medium))
+                .foregroundColor(isSelected ? .white : .gray)
         }
-        .padding(.vertical, 6)
-        .padding(.horizontal, 10)
+        .frame(width: 70)
+        .padding(.vertical, 12)
+        .padding(.horizontal, 8)
         .background(
-            RoundedRectangle(cornerRadius: 999)
-                .fill(isSelected ? scene.color.opacity(0.25) : Color.gray.opacity(0.15))
+            RoundedRectangle(cornerRadius: 16)
+                .fill(isSelected ? Color.white.opacity(0.08) : Color.clear)
         )
-        .overlay(
-            RoundedRectangle(cornerRadius: 999)
-                .stroke(isSelected ? scene.color : Color.secondary.opacity(0.4), lineWidth: 1)
-        )
+        .scaleEffect(isSelected ? 1.05 : 1.0)
+        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isSelected)
     }
 }
